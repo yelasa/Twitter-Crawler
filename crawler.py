@@ -12,7 +12,7 @@ class TwitterClient:
        self.twitter_attribute = authentication 
       
 # Return the tweets stored in the attribute 
-    def search_recent_tweets(self, query):
+def search_recent_tweets(self, query):
         tweets = self.twitter_attribute.search_recent_tweets(
             query=query,
             max_results=100,
