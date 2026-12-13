@@ -6,24 +6,22 @@ import time
 
 
 class TwitterClient: 
-# self belongs to the current object
     def __init__(self, bearer_token):
-       # interacts with twitter API
+       # Call twitter API
        authentication = tweepy.Client(bearer_token, wait_on_rate_limit=True) 
-       self.twitter_attribute = authentication # interacts with twitter API
+       self.twitter_attribute = authentication 
       
 # Return the tweets stored in the attribute 
     def search_recent_tweets(self, query):
         tweets = self.twitter_attribute.search_recent_tweets(
             query=query,
             max_results=100,
-        # twitter.authentication.search_recent_tweets
         ) 
         return tweets
 
 def twitter_input():
     query = input("Type a keyword you would like to search for: ")
-    return query # returns user's input to where the function is called
+    return query # returns user's input 
 
 # Get the authentication code 
 def get_bearer_token():
